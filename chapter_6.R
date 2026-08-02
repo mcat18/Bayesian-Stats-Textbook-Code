@@ -114,7 +114,7 @@ h0 <- rnorm(N, 10, 2)
 #assign treatments and simulate fungus and growth
 treatment <- rep(0:1, each=N/2)
 fungus <- rbinom(N, size = 1, prob = 0.5 - treatment*0.4)
-h1 <- h0 * rnorm
+h1 <- h0 * rnorm(N, 5 - 3*fungus)
 
 #compose a clean data frame
 d <- data.frame(h0=h0, h1=h1, treatment=treatment, fungus=fungus)
